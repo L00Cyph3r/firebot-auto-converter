@@ -44,9 +44,13 @@ const eventHandler: PluginEventHandler = (event: TriggeredEvent) => {
         return;
     }
     // Don't process replies, we'll get inifinite loops if we do.
-    let cm = event.meta.chatMessage;
-    // @ts-ignore
+    let cm: any = event.meta.chatMessage;
+    let botUser: string | null = firebot.accounts.bot.username;
     if (cm.isReply || cm.isSharedChatMessage || cm.isAnnouncement || cm.isGigantified || cm.isGif || cm.whisper || cm.isCheer) {
+        return;
+    }
+    // Don't process messages from the bot.
+    if (botUser && botUser === cm.username) {
         return;
     }
 
