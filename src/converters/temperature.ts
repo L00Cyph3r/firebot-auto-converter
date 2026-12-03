@@ -56,6 +56,7 @@ export class TemperatureConverter {
                     });
                     break;
                 case TemperatureUnit.Kelvin:
+                    if (matches[2] === 'k') return;
                     conversions.push({
                         amount: amount - 273.15,
                         unit: TemperatureUnit.Celsius
